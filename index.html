@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КРАЧКА | Онлайн магазин за маратонки</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{night:'#141127',panel:'#201c3a',chalk:'#f3f0ff',sun:'#ffd23f',cobalt:'#5565ff'},fontFamily:{sans:['Manrope','sans-serif'],display:['Unbounded','sans-serif']}}}}
+</script>
+<style>
+:focus-visible{outline:2px solid #ffd23f;outline-offset:3px}
+.shoe{--c:#5565ff;width:100%;height:auto;transition:.3s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="bg-night text-chalk font-sans">
+
+<svg class="hidden">
+  <symbol id="sneaker" viewBox="0 0 400 220">
+    <path fill="var(--c)" d="M35 150C30 105 38 62 62 55c18 20 52 28 88 10l22-14 78 62c35 14 100 18 120 45 6 9 5 17 2 22H38z"/>
+    <path fill="#f3f0ff" d="M30 158h345c4 24-12 40-40 40H62c-28 0-38-16-32-40z"/>
+    <path fill="none" stroke="#f3f0ff" stroke-width="8" stroke-linecap="round" d="M165 82l24-22M190 100l24-22M215 118l24-22M70 140c60 8 130-5 170-30"/>
+    <path fill="#141127" opacity=".35" d="M30 180h345l-6 8H34z"/>
+  </symbol>
+</svg>
+
+<header class="sticky top-0 z-30 bg-night/95 border-b border-white/10">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#" class="font-display font-extrabold text-xl">КРАЧКА</a>
+    <div class="hidden md:flex gap-8 font-semibold">
+      <a href="#shop" class="hover:text-sun">Модели</a>
+      <a href="#why" class="hover:text-sun">Защо ние</a>
+      <a href="#news" class="hover:text-sun">Новини</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="cartBtn" class="bg-panel rounded-full px-4 py-2 font-semibold">Количка (<span id="count">0</span>)</button>
+      <button id="menuBtn" class="md:hidden text-2xl w-10 h-10" aria-label="Меню" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+  <div id="menu" class="hidden md:hidden px-5 pb-4 font-semibold">
+    <a href="#shop" class="block py-3">Модели</a>
+    <a href="#why" class="block py-3">Защо ние</a>
+    <a href="#news" class="block py-3">Новини</a>
+  </div>
+</header>
+
+<main>
+<section class="max-w-6xl mx-auto px-5 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+  <div>
+    <h1 class="font-display font-extrabold text-4xl lg:text-6xl leading-tight">Избери своя цвят. Тръгни.</h1>
+    <p class="mt-5 text-lg text-chalk/70 max-w-md">Леки маратонки за града и за бягане. Безплатна доставка над 100 € и 30 дни за връщане.</p>
+    <a href="#shop" class="inline-block mt-8 bg-sun text-night font-extrabold rounded-full px-8 py-4">Разгледай моделите</a>
+  </div>
+  <div class="bg-panel rounded-[3rem] p-6">
+    <svg id="heroShoe" class="shoe -rotate-12 my-6" role="img" aria-label="Маратонка Вихър"><use href="#sneaker"/></svg>
+    <div class="flex justify-center gap-4">
+      <button data-color="#5565ff" aria-label="Син" class="swatch w-11 h-11 rounded-full bg-[#5565ff] ring-2 ring-white"></button>
+      <button data-color="#ff5d8f" aria-label="Розов" class="swatch w-11 h-11 rounded-full bg-[#ff5d8f] ring-white"></button>
+      <button data-color="#19b89a" aria-label="Зелен" class="swatch w-11 h-11 rounded-full bg-[#19b89a] ring-white"></button>
+      <button data-color="#ff8a3d" aria-label="Оранжев" class="swatch w-11 h-11 rounded-full bg-[#ff8a3d] ring-white"></button>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="scroll-mt-20 max-w-6xl mx-auto px-5 py-14">
+  <h2 class="font-display font-semibold text-3xl">Модели</h2>
+  <div class="flex gap-2 mt-6 overflow-x-auto p-1">
+    <button data-filter="all" class="filter rounded-full px-5 py-2 bg-chalk text-night font-semibold">Всички</button>
+    <button data-filter="run" class="filter rounded-full px-5 py-2 bg-panel font-semibold">Бягане</button>
+    <button data-filter="city" class="filter rounded-full px-5 py-2 bg-panel font-semibold">Градски</button>
+  </div>
+  <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"></div>
+</section>
+
+<section id="why" class="scroll-mt-20 bg-cobalt">
+  <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-8">
+    <div><h3 class="font-display font-semibold text-xl">Бърза доставка</h3><p class="mt-2">До 2 работни дни в цяла България.</p></div>
+    <div><h3 class="font-display font-semibold text-xl">Преглед и тест</h3><p class="mt-2">Пробваш чифта, преди да платиш.</p></div>
+    <div><h3 class="font-display font-semibold text-xl">Лесна замяна</h3><p class="mt-2">30 дни за смяна на номер или модел.</p></div>
+  </div>
+</section>
+
+<section id="news" class="scroll-mt-20 max-w-xl mx-auto px-5 py-16 text-center">
+  <h2 class="font-display font-semibold text-2xl">Научавай първи за новите модели</h2>
+  <form id="newsForm" class="mt-6 flex flex-col sm:flex-row gap-3">
+    <input type="email" required placeholder="Твоят имейл" aria-label="Имейл" class="flex-1 bg-panel rounded-full px-5 py-3">
+    <button class="bg-sun text-night font-extrabold rounded-full px-6 py-3">Абонирай ме</button>
+  </form>
+</section>
+</main>
+
+<footer class="border-t border-white/10 text-center text-chalk/60 py-8 px-5">© <span id="year"></span> КРАЧКА. info@example.com</footer>
+
+<div id="overlay" class="hidden fixed inset-0 bg-black/60 z-40"></div>
+<aside id="cart" class="invisible translate-x-full transition-all fixed top-0 right-0 h-full w-full max-w-sm bg-panel z-50 p-6 flex flex-col" aria-label="Количка">
+  <div class="flex justify-between items-center">
+    <h2 class="font-display font-semibold text-xl">Количка</h2>
+    <button id="closeCart" class="text-3xl" aria-label="Затвори">×</button>
+  </div>
+  <ul id="items" class="flex-1 overflow-y-auto mt-4"></ul>
+  <p class="flex justify-between font-extrabold text-lg">Общо <span id="total"></span></p>
+  <button id="checkout" class="mt-4 bg-sun text-night font-extrabold rounded-full py-4">Поръчай</button>
+</aside>
+<div id="toast" role="status" class="fixed bottom-5 inset-x-5 mx-auto max-w-sm bg-chalk text-night rounded-2xl p-4 text-center font-semibold z-[60] hidden"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const products = [
+  {name:'Вихър',   cat:'run',  price:119, color:'#5565ff'},
+  {name:'Паваж',   cat:'city', price:89,  color:'#ff8a3d'},
+  {name:'Изгрев',  cat:'run',  price:129, color:'#ff5d8f'},
+  {name:'Квартал', cat:'city', price:79,  color:'#19b89a'},
+  {name:'Пътека',  cat:'run',  price:139, color:'#a46bff'},
+  {name:'Центъра', cat:'city', price:99,  color:'#e8b500'}
+];
+let cart = [], timer;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(timer); timer = setTimeout(() => t.classList.add('hidden'), 2500);
+}
+
+$('#grid').innerHTML = products.map((p,i) => `
+  <article data-cat="${p.cat}" class="bg-panel rounded-3xl p-5">
+    <svg class="shoe" style="--c:${p.color}" aria-hidden="true"><use href="#sneaker"/></svg>
+    <div class="flex justify-between font-extrabold text-lg mt-3"><h3>${p.name}</h3><span>${p.price} €</span></div>
+    <p class="text-chalk/60">${p.cat==='run'?'За бягане':'За всеки ден'}</p>
+    <div class="flex gap-2 mt-4">
+      <select aria-label="Номер за ${p.name}" class="bg-night rounded-full px-3">
+        <option value="">Номер</option>${[36,37,38,39,40,41,42,43,44,45].map(n=>`<option>${n}</option>`).join('')}
+      </select>
+      <button data-add="${i}" class="flex-1 bg-chalk text-night font-extrabold rounded-full py-3">Добави</button>
+    </div>
+  </article>`).join('');
+
+function renderCart(){
+  $('#count').textContent = cart.length;
+  $('#total').textContent = cart.reduce((s,x) => s + x.price, 0) + ' €';
+  $('#items').innerHTML = cart.length ? cart.map((x,i) => `
+    <li class="flex justify-between py-3 border-b border-white/10">
+      <span>${x.name}, № ${x.size}<br>${x.price} €</span>
+      <button data-remove="${i}" class="underline">Премахни</button>
+    </li>`).join('') : '<li class="text-chalk/60">Количката е празна. Добави модел.</li>';
+}
+
+function toggleCart(open){
+  $('#cart').classList.toggle('translate-x-full', !open);
+  $('#cart').classList.toggle('invisible', !open);
+  $('#overlay').classList.toggle('hidden', !open);
+  document.body.classList.toggle('overflow-hidden', open);
+}
+
+function toggleMenu(open){
+  $('#menu').classList.toggle('hidden', !open);
+  $('#menuBtn').textContent = open ? '✕' : '☰';
+  $('#menuBtn').setAttribute('aria-expanded', open);
+}
+
+$('#menuBtn').onclick = () => toggleMenu($('#menu').classList.contains('hidden'));
+$$('#menu a').forEach(a => a.onclick = () => toggleMenu(false));
+$('#cartBtn').onclick = () => toggleCart(true);
+$('#closeCart').onclick = $('#overlay').onclick = () => toggleCart(false);
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ toggleCart(false); toggleMenu(false); } });
+
+$$('.swatch').forEach(b => b.onclick = () => {
+  $('#heroShoe').style.setProperty('--c', b.dataset.color);
+  $$('.swatch').forEach(s => s.classList.toggle('ring-2', s === b));
+});
+
+$$('.filter').forEach(b => b.onclick = () => {
+  $$('.filter').forEach(f => {
+    const on = f === b;
+    f.classList.toggle('bg-chalk', on); f.classList.toggle('text-night', on); f.classList.toggle('bg-panel', !on);
+  });
+  $$('#grid article').forEach(a => a.classList.toggle('hidden', b.dataset.filter !== 'all' && a.dataset.cat !== b.dataset.filter));
+});
+
+$('#grid').onclick = e => {
+  const b = e.target.closest('[data-add]'); if(!b) return;
+  const p = products[b.dataset.add], size = b.previousElementSibling.value;
+  if(!size) return toast('Първо избери номер.');
+  cart.push({...p, size}); renderCart(); toast(`${p.name}, № ${size} е в количката.`);
+};
+
+$('#items').onclick = e => {
+  if(e.target.dataset.remove === undefined) return;
+  cart.splice(e.target.dataset.remove, 1); renderCart();
+};
+
+$('#checkout').onclick = () => toast(cart.length ? 'Демо сайт: тук се свързва плащането.' : 'Количката е празна.');
+$('#newsForm').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Демо сайт: имейлът не се изпраща.'); };
+$('#year').textContent = new Date().getFullYear();
+renderCart();
+</script>
+</body>
+</html>
