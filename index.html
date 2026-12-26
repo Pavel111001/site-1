@@ -108,8 +108,8 @@ tailwind.config={theme:{extend:{colors:{night:'#141127',panel:'#201c3a',chalk:'#
 <script>
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const products = [
-  {name:'Вихър',   cat:'run',  price:119, color:'#5565ff'},
-  {name:'Паваж',   cat:'city', price:89,  color:'#ff8a3d'},
+  {name:'Вихър',   cat:'run',  price:119, color:'#5565ff', img:'images/shoe1.jpg'},
+  {name:'Паваж',   cat:'city', price:89,  color:'#ff8a3d', img:'images/shoe2.jpg'},
   {name:'Изгрев',  cat:'run',  price:129, color:'#ff5d8f'},
   {name:'Квартал', cat:'city', price:79,  color:'#19b89a'},
   {name:'Пътека',  cat:'run',  price:139, color:'#a46bff'},
@@ -124,7 +124,7 @@ function toast(msg){
 
 $('#grid').innerHTML = products.map((p,i) => `
   <article data-cat="${p.cat}" class="bg-panel rounded-3xl p-5">
-    <svg class="shoe" style="--c:${p.color}" aria-hidden="true"><use href="#sneaker"/></svg>
+    ${p.img ? `<img src="${p.img}" alt="Маратонки ${p.name}" class="w-full aspect-[400/220] object-contain rounded-2xl bg-white">` : `<svg class="shoe" style="--c:${p.color}" aria-hidden="true"><use href="#sneaker"/></svg>`}
     <div class="flex justify-between font-extrabold text-lg mt-3"><h3>${p.name}</h3><span>${p.price} €</span></div>
     <p class="text-chalk/60">${p.cat==='run'?'За бягане':'За всеки ден'}</p>
     <div class="flex gap-2 mt-4">
