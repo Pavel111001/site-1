@@ -103,6 +103,18 @@ tailwind.config={theme:{extend:{colors:{night:'#141127',panel:'#201c3a',chalk:'#
   <p class="flex justify-between font-extrabold text-lg">Общо <span id="total"></span></p>
   <button id="checkout" class="mt-4 bg-sun text-night font-extrabold rounded-full py-4">Поръчай</button>
 </aside>
+<dialog id="orderBox" aria-labelledby="orderTitle" class="m-auto w-[calc(100%-2rem)] max-w-sm bg-panel text-chalk rounded-3xl p-6 backdrop:bg-black/60">
+  <div class="flex justify-between items-center">
+    <h2 id="orderTitle" class="font-display font-semibold text-xl">Доставка</h2>
+    <button id="closeOrder" type="button" class="text-3xl" aria-label="Затвори">×</button>
+  </div>
+  <form id="orderForm" class="mt-4 space-y-3 font-semibold">
+    <label class="block">Име<input name="name" required autocomplete="name" pattern=".*\S.*" class="w-full bg-night rounded-2xl px-4 py-3 mt-1"></label>
+    <label class="block">Телефон<input name="phone" type="tel" required autocomplete="tel" pattern="\+?[0-9 ]{8,17}" title="Въведи телефон, напр. 0888 123 456" class="w-full bg-night rounded-2xl px-4 py-3 mt-1"></label>
+    <label class="block">Адрес за доставка<textarea name="address" required autocomplete="street-address" rows="3" class="w-full bg-night rounded-2xl px-4 py-3 mt-1"></textarea></label>
+    <button class="w-full bg-sun text-night font-extrabold rounded-full py-4">Изпрати поръчката</button>
+  </form>
+</dialog>
 <div id="toast" role="status" class="fixed bottom-5 inset-x-5 mx-auto max-w-sm bg-chalk text-night rounded-2xl p-4 text-center font-semibold z-[60] hidden"></div>
 
 <script>
@@ -189,7 +201,15 @@ $('#items').onclick = e => {
   cart.splice(e.target.dataset.remove, 1); renderCart();
 };
 
-$('#checkout').onclick = () => toast(cart.length ? 'Демо сайт: тук се свързва плащането.' : 'Количката е празна.');
+$('#checkout').onclick = () => {
+  if(!cart.length) return toast('Количката е празна.');
+  toggleCart(false); $('#orderBox').showModal();
+};
+$('#closeOrder').onclick = () => $('#orderBox').close();
+$('#orderForm').onsubmit = e => {
+  e.preventDefault(); $('#orderBox').close();
+  toast('Демо сайт: поръчката все още не се изпраща.');
+};
 $('#newsForm').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Демо сайт: имейлът не се изпраща.'); };
 $('#year').textContent = new Date().getFullYear();
 renderCart();
